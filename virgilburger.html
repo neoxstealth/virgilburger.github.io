@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virgil Burger - Private Expose</title>
+    <link rel="icon" type="image/png" href="virgilburger.png">
+    
+    <style>
+        /* ALLES IN COMIC SANS */
+        * { font-family: "Comic Sans MS", "Comic Sans", cursive; }
+
+        #lock-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background-color: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 99999;
+            transition: transform 1s cubic-bezier(0.85, 0, 0.15, 1);
+            overflow: hidden;
+        }
+
+        .logo-space {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .logo-space img { max-height: 100%; width: auto; }
+
+        .login-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 300px;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .login-box input {
+            background: #1a1a1a;
+            border: 2px solid #fff;
+            border-radius: 12px;
+            color: #fff;
+            padding: 15px;
+            font-size: 18px;
+            text-align: center;
+            outline: none;
+        }
+
+        .login-box button {
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        @keyframes slideDown { from { transform: translateY(-100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .shaking { animation: shake 0.1s infinite; }
+        @keyframes shake { 0% { transform: translate(0,0); } 25% { transform: translate(-8px, 4px); } 75% { transform: translate(8px, -4px); } }
+
+        /* MAIN SITE */
+        body {
+            background: linear-gradient(180deg, #E40303 0%, #FF8C00 16.6%, #FFED00 33.3%, #008026 50%, #004DFF 66.6%, #750787 100%);
+            background-attachment: fixed; color: #fff;
+            margin: 0; padding: 20px 20px 160px 20px;
+            text-align: center;
+        }
+
+        .info-card { background: rgba(0,0,0,0.8); border: 2px solid #fff; border-radius: 15px; max-width: 450px; margin: 40px auto; padding: 15px; text-align: left; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 20px auto; }
+        .item { background: #fff; padding: 10px; border-radius: 15px; }
+        .item img, .item video { width: 100%; border-radius: 10px; display: block; aspect-ratio: 16/9; object-fit: cover; }
+
+        /* ONDERBALK & PLAYER */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0; left: 0; width: 100%;
+            background: rgba(0,0,0,0.95);
+            border-top: 2px solid #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 25px;
+            z-index: 9000;
+            box-sizing: border-box;
+        }
+
+        .player-container { display: flex; flex-direction: column; align-items: center; gap: 5px; flex-grow: 1; max-width: 400px; }
+        .progress-container { width: 100%; background: #333; height: 8px; border-radius: 5px; cursor: pointer; position: relative; }
+        .progress-bar { background: #FFED00; width: 0%; height: 100%; border-radius: 5px; }
+
+        .track-list button { background: none; border: 1px solid #fff; color: #fff; cursor: pointer; font-size: 10px; padding: 3px 8px; border-radius: 4px; margin: 2px; }
+        .nav-btn { padding: 10px 15px; border-radius: 50px; text-decoration: none; color: #fff; font-weight: bold; border: 2px solid #fff; display: flex; align-items: center; font-size: 12px; }
+        .nav-btn img { width: 20px; margin-right: 8px; }
+    </style>
+</head>
+<body style="overflow: hidden;">
+
+    <div id="lock-screen">
+        <div class="logo-space">
+            <img src="virgilburger.png" id="main-logo">
+        </div>
+        <div class="login-box" id="inputs">
+            <input type="text" id="user" placeholder="Gebruikersnaam">
+            <input type="password" id="pass" placeholder="Wachtwoord">
+            <button onclick="login()">INLOGGEN</button>
+            <div id="error" style="color:red; font-weight:bold; margin-top:5px;"></div>
+        </div>
+        <audio id="alarm" src="alarm.mp3"></audio>
+    </div>
+
+    <h1>Virgil Burger - Private Expose</h1>
+    <div class="info-card">
+        <p><strong>Naam:</strong> Virgil Burger | <strong>Adres:</strong> Johanwagenarkade 78-2</p>
+    </div>
+
+    <h2>📸 FOTODOSSIER (5)</h2>
+    <div class="grid">
+        <div class="item"><img src="foto1.png"></div>
+        <div class="item"><img src="foto2.png"></div>
+        <div class="item"><img src="foto3.png"></div>
+        <div class="item"><img src="foto4.png"></div>
+        <div class="item"><img src="foto5.png"></div>
+    </div>
+
+    <h2>🎥 VIDEODOSSIER (3)</h2>
+    <div class="grid">
+        <div class="item"><video controls><source src="video1.mp4"></video></div>
+        <div class="item"><video controls><source src="video2.mp4"></video></div>
+        <div class="item"><video controls><source src="video3.mp4"></video></div>
+    </div>
+
+    <div class="bottom-bar">
+        <a href="https://neoxstealth.github.io" class="nav-btn" style="background: #00FF41; color: #000;"><img src="NeoXStealth.png"> NeoXStealth</a>
+        
+        <div class="player-container">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <img src="ron.png" style="width:35px; border-radius:5px;">
+                <div style="text-align: left;">
+                    <span id="track-title" style="font-size:10px;">Geen nummer gekozen</span>
+                    <div class="progress-container" onclick="seek(event)">
+                        <div class="progress-bar" id="p-bar"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="track-list">
+                <button onclick="playTrack('jemoeder.mp3','Je Moeder')">Je Moeder</button>
+                <button onclick="playTrack('met3.mp3','Met z\'n drieën')">Met 3</button>
+                <button onclick="playTrack('vooreenmeisje.mp3','Voor Een Meisje')">Voor Meisje</button>
+            </div>
+        </div>
+
+        <a href="https://www.thuisbezorgd.nl" class="nav-btn" style="background: #ff8000;"><img src="thuisbezorgd.png"> Bestel Nu</a>
+    </div>
+
+    <audio id="m-player"></audio>
+
+    <script>
+        let fails = 0;
+        const player = document.getElementById('m-player');
+        const pBar = document.getElementById('p-bar');
+
+        function login() {
+            const u = document.getElementById('user').value.toLowerCase();
+            const p = document.getElementById('pass').value;
+            const logo = document.getElementById('main-logo');
+            const screen = document.getElementById('lock-screen');
+
+            if(u === "sjaakie" && p === "lagoon") {
+                logo.src = "virgilhavefun.png";
+                setTimeout(() => {
+                    screen.style.transform = "translateY(-100%)";
+                    document.body.style.overflow = "auto";
+                }, 1000);
+            } else {
+                fails++;
+                if(fails >= 3) {
+                    document.getElementById('inputs').style.display = 'none';
+                    logo.src = "virgillockedout.png";
+                    screen.classList.add('shaking');
+                    document.getElementById('alarm').play();
+                    document.getElementById('error').innerText = "SYSTEM LOCKED - HERLAAD OVER 30S";
+                    setTimeout(() => { location.reload(); }, 30000);
+                } else {
+                    document.getElementById('error').innerText = `FOUT (${fails}/3)`;
+                }
+            }
+        }
+
+        function playTrack(src, title) {
+            player.src = src;
+            player.play();
+            document.getElementById('track-title').innerText = "Speelt nu: " + title;
+        }
+
+        player.ontimeupdate = function() {
+            const perc = (player.currentTime / player.duration) * 100;
+            pBar.style.width = perc + "%";
+        };
+
+        function seek(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const pos = (e.clientX - rect.left) / rect.width;
+            player.currentTime = pos * player.duration;
+        }
+    </script>
+</body>
+</html>
