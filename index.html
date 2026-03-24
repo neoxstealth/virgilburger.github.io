@@ -3,13 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virgil Burger - Private Expose</title>
+    <title>Virgil Burger</title>
     <link rel="icon" type="image/png" href="virgilburger.png">
     
     <style>
-        /* ALLES IN COMIC SANS */
-        * { font-family: "Comic Sans MS", "Comic Sans", cursive; }
+        /* ALLES IN COMIC SANS & CUSTOM CURSOR */
+        * { 
+            font-family: "Comic Sans MS", "Comic Sans", cursive; 
+            cursor: url('cursor.png'), auto; 
+        }
 
+        /* BEWEGENDE REGENBOOG ACHTERGROND */
+        body {
+            background: linear-gradient(180deg, #E40303, #FF8C00, #FFED00, #008026, #004DFF, #750787);
+            background-size: 100% 600%;
+            animation: rainbowMove 15s ease infinite;
+            background-attachment: fixed; 
+            color: #fff;
+            margin: 0; padding: 20px 20px 160px 20px;
+            text-align: center;
+        }
+
+        @keyframes rainbowMove {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 0% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        /* LOCK SCREEN */
         #lock-screen {
             position: fixed;
             top: 0; left: 0; width: 100vw; height: 100vh;
@@ -39,7 +60,6 @@
             flex-direction: column;
             gap: 15px;
             width: 300px;
-            animation: slideUp 0.8s ease-out;
         }
 
         .login-box input {
@@ -48,7 +68,6 @@
             border-radius: 12px;
             color: #fff;
             padding: 15px;
-            font-size: 18px;
             text-align: center;
             outline: none;
         }
@@ -60,31 +79,35 @@
             padding: 15px;
             border-radius: 12px;
             font-weight: bold;
-            font-size: 18px;
             cursor: pointer;
         }
 
-        @keyframes slideDown { from { transform: translateY(-100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-        @keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-
-        .shaking { animation: shake 0.1s infinite; }
-        @keyframes shake { 0% { transform: translate(0,0); } 25% { transform: translate(-8px, 4px); } 75% { transform: translate(8px, -4px); } }
-
-        /* MAIN SITE */
-        body {
-            background: linear-gradient(180deg, #E40303 0%, #FF8C00 16.6%, #FFED00 33.3%, #008026 50%, #004DFF 66.6%, #750787 100%);
-            background-attachment: fixed; color: #fff;
-            margin: 0; padding: 20px 20px 160px 20px;
-            text-align: center;
+        /* LOGO RECHTSBOVEN IN DE SITE */
+        .corner-logo {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 60px;
+            z-index: 100;
         }
 
-        .info-card { background: rgba(0,0,0,0.8); border: 2px solid #fff; border-radius: 15px; max-width: 450px; margin: 40px auto; padding: 15px; text-align: left; }
-        
+        /* INFO CARD */
+        .info-card { 
+            background: rgba(0,0,0,0.8); 
+            border: 2px solid #fff; 
+            border-radius: 15px; 
+            max-width: 450px; 
+            margin: 40px auto; 
+            padding: 15px; 
+            text-align: left; 
+        }
+
+        /* GRID */
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1200px; margin: 20px auto; }
         .item { background: #fff; padding: 10px; border-radius: 15px; }
         .item img, .item video { width: 100%; border-radius: 10px; display: block; aspect-ratio: 16/9; object-fit: cover; }
 
-        /* ONDERBALK & PLAYER */
+        /* ONDERBALK & GLOWING BUTTONS */
         .bottom-bar {
             position: fixed;
             bottom: 0; left: 0; width: 100%;
@@ -98,13 +121,34 @@
             box-sizing: border-box;
         }
 
+        .nav-btn { 
+            padding: 10px 15px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            color: #fff; 
+            font-weight: bold; 
+            border: 2px solid #fff; 
+            display: flex; 
+            align-items: center; 
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            box-shadow: 0 0 20px #fff, 0 0 40px #FFED00;
+            transform: scale(1.05);
+        }
+
+        .nav-btn img { width: 25px; margin-right: 8px; }
+
         .player-container { display: flex; flex-direction: column; align-items: center; gap: 5px; flex-grow: 1; max-width: 400px; }
-        .progress-container { width: 100%; background: #333; height: 8px; border-radius: 5px; cursor: pointer; position: relative; }
+        .progress-container { width: 100%; background: #333; height: 8px; border-radius: 5px; cursor: pointer; }
         .progress-bar { background: #FFED00; width: 0%; height: 100%; border-radius: 5px; }
 
-        .track-list button { background: none; border: 1px solid #fff; color: #fff; cursor: pointer; font-size: 10px; padding: 3px 8px; border-radius: 4px; margin: 2px; }
-        .nav-btn { padding: 10px 15px; border-radius: 50px; text-decoration: none; color: #fff; font-weight: bold; border: 2px solid #fff; display: flex; align-items: center; font-size: 12px; }
-        .nav-btn img { width: 20px; margin-right: 8px; }
+        /* ANIMATIES */
+        @keyframes slideDown { from { transform: translateY(-100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .shaking { animation: shake 0.1s infinite; }
+        @keyframes shake { 0% { transform: translate(0,0); } 25% { transform: translate(-8px, 4px); } 75% { transform: translate(8px, -4px); } }
     </style>
 </head>
 <body style="overflow: hidden;">
@@ -122,9 +166,15 @@
         <audio id="alarm" src="alarm.mp3"></audio>
     </div>
 
+    <img src="virgilburger.png" class="corner-logo">
+
     <h1>Virgil Burger - Private Expose</h1>
+    
     <div class="info-card">
-        <p><strong>Naam:</strong> Virgil Burger | <strong>Adres:</strong> Johanwagenarkade 78-2</p>
+        <h3>📄 Virgil's Geheim Dossier</h3>
+        <p><strong>Naam:</strong> Virgil Burger</p>
+        <p><strong>Adres:</strong> Johanwagenarkade 78-2</p>
+        <p><strong>Vrouw:</strong> Trudy ''Jill'' Burger</p>
     </div>
 
     <h2>📸 FOTODOSSIER (5)</h2>
@@ -144,26 +194,30 @@
     </div>
 
     <div class="bottom-bar">
-        <a href="https://neoxstealth.github.io" class="nav-btn" style="background: #00FF41; color: #000;"><img src="NeoXStealth.png"> NeoXStealth</a>
+        <a href="https://neoxstealth.github.io" class="nav-btn" style="background: #00FF41; color: #000;">
+            <img src="NeoXStealth.png" alt="Logo"> NeoXStealth
+        </a>
         
         <div class="player-container">
             <div style="display:flex; align-items:center; gap:10px;">
                 <img src="ron.png" style="width:35px; border-radius:5px;">
-                <div style="text-align: left;">
-                    <span id="track-title" style="font-size:10px;">Geen nummer gekozen</span>
+                <div style="text-align: left; flex-grow:1;">
+                    <span id="track-title" style="font-size:10px;">Kies een track...</span>
                     <div class="progress-container" onclick="seek(event)">
                         <div class="progress-bar" id="p-bar"></div>
                     </div>
                 </div>
             </div>
-            <div class="track-list">
-                <button onclick="playTrack('jemoeder.mp3','Je Moeder')">Je Moeder</button>
-                <button onclick="playTrack('met3.mp3','Met z\'n drieën')">Met 3</button>
-                <button onclick="playTrack('vooreenmeisje.mp3','Voor Een Meisje')">Voor Meisje</button>
+            <div style="font-size: 10px; cursor: pointer;">
+                <span onclick="playTrack('jemoeder.mp3','Je Moeder')">▶ Moeder</span> | 
+                <span onclick="playTrack('met3.mp3','Met z\'n drieën')">▶ Met 3</span> | 
+                <span onclick="playTrack('vooreenmeisje.mp3','Voor Een Meisje')">▶ Meisje</span>
             </div>
         </div>
 
-        <a href="https://www.thuisbezorgd.nl" class="nav-btn" style="background: #ff8000;"><img src="thuisbezorgd.png"> Bestel Nu</a>
+        <a href="https://www.thuisbezorgd.nl" class="nav-btn" style="background: #ff8000;">
+            <img src="thuisbezorgd.png" alt="Logo"> Eten bestellen voor Virgil!
+        </a>
     </div>
 
     <audio id="m-player"></audio>
@@ -192,7 +246,7 @@
                     logo.src = "virgillockedout.png";
                     screen.classList.add('shaking');
                     document.getElementById('alarm').play();
-                    document.getElementById('error').innerText = "SYSTEM LOCKED - HERLAAD OVER 30S";
+                    document.getElementById('error').innerText = "SYSTEM LOCKED";
                     setTimeout(() => { location.reload(); }, 30000);
                 } else {
                     document.getElementById('error').innerText = `FOUT (${fails}/3)`;
@@ -203,7 +257,7 @@
         function playTrack(src, title) {
             player.src = src;
             player.play();
-            document.getElementById('track-title').innerText = "Speelt nu: " + title;
+            document.getElementById('track-title').innerText = "Nu: " + title;
         }
 
         player.ontimeupdate = function() {
